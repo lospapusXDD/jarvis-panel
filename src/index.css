@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0f1117;
+  --color-surface: #161922;
+  --color-surface-2: #1c2030;
+  --color-surface-3: #232838;
+  --color-line: #2a2f3d;
+  --color-ink: #e8eaef;
+  --color-mute: #8b91a3;
+  --color-blue: #3b82f6;
+  --color-blue-soft: #1d4ed8;
+  --color-amber: #f59e0b;
+  --color-good: #22c55e;
+  --color-bad: #ef4444;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #0f1117;
+  color: #e8eaef;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2f3d;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4154;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+
+.jarvis-grid {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 90% -10%, rgba(59, 130, 246, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(245, 158, 11, 0.1), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  background-position: center, center, -1px -1px, -1px -1px;
+}
