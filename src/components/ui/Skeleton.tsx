@@ -1,10 +1,10 @@
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-xl bg-surface-2 ${className}`} />
+  return <div className={`animate-pulse rounded-[12px] bg-surface-2 ${className}`} />
 }
 
 export function CardSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
+    <div className="rounded-[12px] border border-line bg-surface p-5">
       <Skeleton className="mb-4 h-4 w-40" />
       <div className="space-y-3">
         {Array.from({ length: rows }).map((_, i) => (

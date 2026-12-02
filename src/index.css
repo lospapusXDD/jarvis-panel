@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Sora", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-bg: #0f1117;
-  --color-surface: #161922;
-  --color-surface-2: #1c2030;
-  --color-surface-3: #232838;
-  --color-line: #2a2f3d;
-  --color-ink: #e8eaef;
-  --color-mute: #8b91a3;
-  --color-blue: #3b82f6;
-  --color-blue-soft: #1d4ed8;
-  --color-amber: #f59e0b;
-  --color-good: #22c55e;
-  --color-bad: #ef4444;
+  --color-surface: #14171f;
+  --color-surface-2: #1a1e28;
+  --color-surface-3: #222734;
+  --color-line: #2b3140;
+  --color-ink: #f1eee6;
+  --color-mute: #8d9186;
+  --color-blue: #3d8bff;
+  --color-blue-soft: #1a4ea8;
+  --color-amber: #ffb020;
+  --color-good: #3dcc8a;
+  --color-bad: #ff5c5c;
 }
 
 html,
@@ -21,7 +23,7 @@ body,
 #root {
   min-height: 100%;
   background: #0f1117;
-  color: #e8eaef;
+  color: #f1eee6;
   font-family: var(--font-sans);
 }
 
@@ -43,15 +45,12 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2f3d;
+  background: #2b3140;
   border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3a4154;
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(61, 139, 255, 0.35);
 }
 
 input,
@@ -61,12 +60,137 @@ select {
   font-family: inherit;
 }
 
-.jarvis-grid {
+.font-display {
+  font-family: var(--font-display);
+}
+
+.ambient-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient-grid,
+.ambient-noise,
+.ambient-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-grid {
+  z-index: 0;
   background-image:
-    radial-gradient(ellipse 80% 60% at 90% -10%, rgba(59, 130, 246, 0.18), transparent 50%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(245, 158, 11, 0.1), transparent 50%),
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: auto, auto, 44px 44px, 44px 44px;
-  background-position: center, center, -1px -1px, -1px -1px;
+    linear-gradient(rgba(61, 139, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 139, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 85%);
+  animation: grid-drift 60s linear infinite;
+}
+
+.ambient-noise {
+  z-index: 1;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.ambient-vignette {
+  z-index: 1;
+  background: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 40%, rgba(15, 17, 23, 0.65) 100%);
+}
+
+.ambient-content {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes tick {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.core-pulse {
+  animation: core-pulse 3.6s ease-in-out infinite;
+}
+.core-pulse-fast {
+  animation: core-pulse 1.15s ease-in-out infinite;
+}
+.ring-spin {
+  animation: ring-spin 22s linear infinite;
+}
+.ring-spin-fast {
+  animation: ring-spin 6s linear infinite;
+}
+.ring-spin-rev {
+  animation: ring-spin-rev 16s linear infinite;
+}
+.ripple {
+  animation: ripple 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-grid,
+  .core-pulse,
+  .core-pulse-fast,
+  .ring-spin,
+  .ring-spin-fast,
+  .ring-spin-rev,
+  .ripple {
+    animation: none !important;
+  }
+}
+
+.label-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d9186;
 }

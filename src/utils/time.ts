@@ -98,3 +98,30 @@ export function weekdayShortLabels(): string[] {
   }
   return out
 }
+
+
+export function formatClock(date = new Date()): string {
+  const p = partsOf(date, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+  return `${p.hour}:${p.minute}:${p.second}`
+}
+
+export function bogotaHourFloat(date = new Date()): number {
+  const p = partsOf(date, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+  return Number(p.hour) + Number(p.minute) / 60 + Number(p.second) / 3600
+}
+
+export function formatCountdown(targetIso: string, now = Date.now()): string {
+  const diff = new Date(targetIso).getTime() - now
+  if (diff <= 0) return 'ahora'
+  const totalMin = Math.floor(diff / 60_000)
+  const s = Math.floor((diff % 60_000) / 1000)
+  const h = Math.floor(totalMin / 60)
+  const m = totalMin % 60
+  if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`
+  return `${m}:${String(s).padStart(2, '0')}`
+}
+
+export function isoHourFloat(iso: string): number {
+  const p = partsOf(new Date(iso), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  return Number(p.hour) + Number(p.minute) / 60
+}
