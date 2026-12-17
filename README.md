@@ -27,3 +27,10 @@ Aplicación web con dos roles: **Jefe** y **Empleado**.
 ## Cómo continuar
 Este frontend está en fase de testeo. 
 Conectar a Supabase y usar los roles `owneradmin` para la vista de Jefe y `member` para Empleado.
+
+
+## ⚠️ Login de demostración
+El login actual (`src/services/auth.ts`) **acepta cualquier contraseña** para `jefe@demo.com` y `empleado@demo.com` y no protege nada: es solo para ver la interfaz con datos de prueba. No pongas datos reales hasta conectar Supabase Auth.
+
+## Base de datos (supabase/schema.sql)
+Incluye RLS en todas las tablas con funciones `SECURITY DEFINER` (`is_jefe()`, `current_employee_id()`, `current_profile_id()`): el jefe ve y edita todo; el empleado solo ve lo suyo (su ficha, sus alertas, sus chats, sus reuniones y su PC) y no puede cambiarse el rol.
