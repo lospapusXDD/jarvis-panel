@@ -1,3 +1,10 @@
+/**
+ * ⚠️ LOGIN DE DEMOSTRACIÓN — NO ES SEGURO.
+ * Acepta cualquier contraseña para jefe@demo.com / empleado@demo.com y guarda la
+ * sesión en localStorage. Sirve solo para probar la interfaz con datos mock.
+ * Antes de usar datos reales: cambiar a supabase.auth.signInWithPassword y aplicar
+ * supabase/schema.sql (incluye las políticas RLS por rol).
+ */
 import { demoUsers } from '../mocks/users'
 import { supabase } from '../lib/supabase'
 import type { Role, User } from '../types'
